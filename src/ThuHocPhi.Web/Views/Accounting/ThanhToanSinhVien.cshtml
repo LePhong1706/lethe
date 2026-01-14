@@ -9,25 +9,25 @@
 <div class="portal">
     @await Html.PartialAsync("_AccountingNav")
     <section class="portal-content">
-        <h1>Thanh toan hoc phi sinh vien</h1>
-        <p>Theo doi chi tiet cac khoan thu, da thanh toan va con no.</p>
+        <h1>Thanh toán học phí sinh viên</h1>
+        <p>THeo dõi chi tiết các khoản thu, đã thanh toán và còn nợ.</p>
 
-        <div class="section-block" data-ma-hoc-ky="HK1_2526">
-            <h3>Danh sach cong no chi tiet</h3>
+        <div class="section-block" data-ma-hoc-ky="HK1-2425">
+            <h3>Danh sách công nợ chi tiết</h3>
             <table class="portal-table" id="student-payment-table">
                 <thead>
                     <tr>
                         <th>STT</th>
-                        <th>Ho ten</th>
-                        <th>Ngay sinh</th>
-                        <th>Lop</th>
-                        <th>So tin chi</th>
-                        <th>Thanh tien</th>
-                        <th>Mien giam</th>
-                        <th>Hoc phi sau mien giam</th>
-                        <th>Da thanh toan</th>
-                        <th>Con no</th>
-                        <th>Hanh dong</th>
+                        <th>Họ tên</th>
+                        <th>Ngày sinh</th>
+                        <th>Lớp</th>
+                        <th>Số tín chỉ</th>
+                        <th>Thành tiền</th>
+                        <th>Miễn giảm</th>
+                        <th>Học phí sau miễn giảm</th>
+                        <th>Đã thanh toán</th>
+                        <th>Còn nợ</th>
+                        <th>Hành động</th>
                     </tr>
                 </thead>
                 <tbody id="accounting-summary-body"></tbody>
@@ -35,9 +35,9 @@
         </div>
 
         <div class="section-block" id="payment-detail">
-            <h3>Chi tiet dong hoc phi</h3>
+            <h3>Chi tiết đóng học phí</h3>
             <div class="toolbar">
-                <span class="tag" id="detail-name">Chon sinh vien de xem chi tiet</span>
+                <span class="tag" id="detail-name">Chọn sinh viên để xem chi tiết</span>
                 <span class="tag" id="detail-class"></span>
                 <span class="tag" id="detail-credits"></span>
             </div>
@@ -49,11 +49,11 @@
             <table class="portal-table">
                 <thead>
                     <tr>
-                        <th>Ky</th>
-                        <th>Ngay dong</th>
-                        <th>So tien</th>
-                        <th>So bien lai</th>
-                        <th>Ma thanh toan</th>
+                        <th>Kỳ</th>
+                        <th>Ngày đóng</th>
+                        <th>Số tiền</th>
+                        <th>Số biên lai</th>
+                        <th>Mã thanh toán</th>
                     </tr>
                 </thead>
                 <tbody id="detail-payment-body"></tbody>

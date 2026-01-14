@@ -113,4 +113,105 @@ public sealed class AccountingApiController : ControllerBase
 
         return Ok(data);
     }
+[HttpGet("dashboard")]
+public async Task<IActionResult> GetDashboardAsync(
+    [FromQuery] string maHocKy,
+    CancellationToken cancellationToken)
+{
+    if (string.IsNullOrWhiteSpace(maHocKy))
+        return BadRequest("MaHocKy is required.");
+
+    // Tổng hợp công nợ
+    var tongHop = await _dbContext.CongNo
+        .AsNoTracking()
+        .Where(x => x.MaHocKy == maHocKy)
+        .GroupBy(x => 1)
+        .Select(g => new
+        {
+            TongSinhVien = g.Count(),
+            TongPhaiThu = g.Sum(x => x.TongPhaiNop),
+            TongMienGiam = g.Sum(x => x.TienMienGiam),
+            TongDaThu = g.Sum(x => x.TongDaNop),
+            TongConNo = g.Sum(x => x.ConNo)
+        })
+        .FirstOrDefaultAsync(cancellationToken);
+
+    // Số tín chỉ theo sinh viên
+    var tinChiMap = await _dbContext.CongNoChiTiet
+        .AsNoTracking()
+        .Where(x => x.LoaiDong == "HP_TINCHI")
+        .GroupBy(x => x.MaCongNo)
+        .Select(g => new { g.Key, SoTinChi = g.Sum(x => x.SoLuong) })
+        .ToDictionaryAsync(x => x.Key, x => (int)x.SoTinChi, cancellationToken);
+
+    // Danh sách chi tiết
+    var danhSach = await (
+        from cn in _dbContext.CongNo.AsNoTracking()
+        join sv in _dbContext.SinhVien.AsNoTracking() on cn.MaSV equals sv.MaSV
+        where cn.MaHocKy == maHocKy
+        orderby sv.HoTen
+        select new
+        {
+            cn.MaCongNo,
+            sv.HoTen,
+            sv.NgaySinh,
+            sv.MaLopCN,
+            cn.TongPhaiNop,
+            cn.TienMienGiam
+        }
+    ).ToListAsync(cancellationToken);
+
+    var result = danhSach.Select((x, index) => new
+    {
+        STT = index + 1,
+        x.HoTen,
+        NgaySinh = x.NgaySinh?.ToString("dd/MM/yyyy"),
+        LopChuyenNganh = x.MaLopCN,
+        SoTinChiDangKy = tinChiMap.TryGetValue(x.MaCongNo, out var tc) ? tc : 0,
+        ThanhTien = x.TongPhaiNop,
+        HocPhiSauMienGiam = x.TongPhaiNop - x.TienMienGiam,
+        GhiChu = x.TienMienGiam > 0 ? "Có miễn giảm" : "Không miễn giảm"
+    });
+
+    return Ok(new
+    {
+        TongHop = tongHop ?? new
+        {
+            TongSinhVien = 0,
+            TongPhaiThu = 0m,
+            TongMienGiam = 0m,
+            TongDaThu = 0m,
+            TongConNo = 0m
+        },
+        DanhSach = result
+    });
+}
+[HttpGet("thanh-toan")]
+public async Task<IActionResult> ThanhToan(string maHocKy)
+{
+    var data = await (
+        from cn in _dbContext.CongNo
+        join sv in _dbContext.SinhVien on cn.MaSV equals sv.MaSV
+        where cn.MaHocKy == maHocKy
+        select new
+        {
+            maSV = cn.MaSV,
+            hoTen = sv.HoTen,
+            ngaySinh = sv.NgaySinh,
+            lop = sv.MaLopCN, // CHỈ LẤY MÃ LỚP
+            soTinChi = _dbContext.CongNoChiTiet
+                .Where(ct => ct.MaCongNo == cn.MaCongNo && ct.LoaiDong == "HP_TINCHI")
+                .Sum(ct => (int?)ct.SoLuong) ?? 0,
+            thanhTien = cn.TongPhaiNop,
+            mienGiam = cn.TienMienGiam,
+            daThanhToan = cn.TongDaNop,
+            conNo = cn.ConNo
+        }
+    ).ToListAsync();
+
+
+    return Ok(data);
+}
+
+
 }

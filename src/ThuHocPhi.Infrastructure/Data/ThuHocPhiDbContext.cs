@@ -19,6 +19,7 @@ public sealed class ThuHocPhiDbContext : DbContext
     public DbSet<VaiTroQuyen> VaiTroQuyen => Set<VaiTroQuyen>();
     public DbSet<NhatKyHeThong> NhatKyHeThong => Set<NhatKyHeThong>();
     public DbSet<LoaiPhi> LoaiPhi => Set<LoaiPhi>();
+    
     public DbSet<BieuPhi> BieuPhi => Set<BieuPhi>();
     public DbSet<HocKy> HocKy => Set<HocKy>();
     public DbSet<HocPhan> HocPhan => Set<HocPhan>();

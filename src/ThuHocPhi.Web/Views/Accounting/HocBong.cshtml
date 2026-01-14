@@ -9,63 +9,63 @@
 <div class="portal">
     @await Html.PartialAsync("_AccountingNav")
     <section class="portal-content">
-        <h1>Thuc hien hoc bong</h1>
-        <p>Hoc bong duoc duyet tu admin va ke toan thuc hien cap nhat cong no.</p>
+        <h1>Thực hiện học bổng</h1>
+        <p>Học bổng duyệt từ admin và kế toán thực hiện cập nhật công nợ.</p>
 
         <div class="section-block">
-            <h3>Bang hoc bong</h3>
+            <h3>Bảng học bổng</h3>
             <table class="portal-table">
                 <thead>
                     <tr>
-                        <th>Loai hoc bong</th>
-                        <th>Dieu kien</th>
-                        <th>Gia tri</th>
-                        <th>Ghi chu</th>
+                        <th>Loại học bổng</th>
+                        <th>Điều kiện</th>
+                        <th>Giá trị</th>
+                        <th>Ghi chú</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>A</td>
-                        <td>Diem TB hoc ky >= 8, TB cac mon >= 7</td>
-                        <td>750.000d</td>
-                        <td>Khuyen khich hoc tap</td>
+                        <td>Điểm trung bình học kỳ trên 8, Trung bình các môn trên 7</td>
+                        <td>20%</td>
+                        <td>Khuyến khích học tập</td>
                     </tr>
                     <tr>
                         <td>B</td>
-                        <td>Diem TB hoc ky >= 8.5, TB cac mon >= 7</td>
-                        <td>1.500.000d</td>
-                        <td>Khuyen khich hoc tap</td>
+                        <td>Điểm trung bình học kỳ trên 8.5, trung bình các môn trên 7</td>
+                        <td>30%</td>
+                        <td>Khen thưởng thành tích tốt</td>
                     </tr>
                     <tr>
-                        <td>Le Quy Don</td>
-                        <td>Diem TB hoc ky >= 9, TB cac mon >= 7</td>
-                        <td>10.000.000d</td>
-                        <td>Hoc bong danh du</td>
+                        <td>Lê Quý Đôn</td>
+                        <td>Điểm trung bình học kỳ trên 9, trung bình các môn trên 7</td>
+                        <td>50%</td>
+                        <td>Khen thưởng thành tích xuất sắc</td>
                     </tr>
                     <tr>
-                        <td>Giam hoc phi (%)</td>
-                        <td>Theo chinh sach tung khoa</td>
+                        <td>GIảm học phí (%)</td>
+                        <td>Theo chính sách từng khoa/viện</td>
                         <td>10% - 50%</td>
-                        <td>Ap dung theo quyet dinh</td>
+                        <td>Áp dụng theo quy định</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <div class="section-block">
-            <h3>Xac nhan hoc bong</h3>
+            <h3>Xác nhận học bổng</h3>
             <div class="toolbar">
-                <input class="input-text" id="hb-ma-sv" placeholder="Ma sinh vien" list="hb-ma-sv-list" />
-                <input class="input-text" id="hb-ma-hoc-bong" placeholder="Ma hoc bong" list="hb-ma-hoc-bong-list" />
-                <input class="input-text" id="hb-ma-hoc-ky" placeholder="Ma hoc ky" list="hb-ma-hoc-ky-list" />
+                <input class="input-text" id="hb-ma-sv" placeholder="Mã sinh viên" list="hb-ma-sv-list" />
+                <input class="input-text" id="hb-ma-hoc-bong" placeholder="Mã học bổng" list="hb-ma-hoc-bong-list" />
+                <input class="input-text" id="hb-ma-hoc-ky" placeholder="Mã học kì" list="hb-ma-hoc-ky-list" />
             </div>
             <div class="toolbar">
-                <input class="input-text" id="hb-khoa-dao-tao" placeholder="Khoa dao tao" list="hb-khoa-dao-tao-list" />
-                <input class="input-text" id="hb-lop-chuyen-nganh" placeholder="Lop chuyen nganh" list="hb-lop-chuyen-nganh-list" />
+                <input class="input-text" id="hb-khoa-dao-tao" placeholder="Khoa đào tạo" list="hb-khoa-dao-tao-list" />
+                <input class="input-text" id="hb-lop-chuyen-nganh" placeholder="Lớp chuyên ngành" list="hb-lop-chuyen-nganh-list" />
             </div>
             <div class="toolbar">
-                <input class="input-text" id="hb-ghi-chu" placeholder="Ghi chu (neu co)" />
-                <button class="btn" type="button" id="btn-duyet-hoc-bong">Xac nhan hoc bong</button>
+                <input class="input-text" id="hb-ghi-chu" placeholder="Ghi chú (nếu có)" />
+                <button class="btn" type="button" id="btn-duyet-hoc-bong">Xác nhận học bổng</button>
             </div>
             <pre class="portal-result" id="hb-output"></pre>
         </div>

@@ -1,5 +1,6 @@
+
 @{
-    ViewData["Title"] = "Ke toan - Dashboard";
+    ViewData["Title"] = "Kế toán - Dashboard";
 }
 
 @section Styles {
@@ -9,50 +10,87 @@
 <div class="portal">
     @await Html.PartialAsync("_AccountingNav")
     <section class="portal-content">
-        <h1>Dashboard tai chinh</h1>
-        <p>Tong hop cong no hoc phi va xu ly mien giam, hoc bong.</p>
+        <h1>Dashboard tài chính</h1>
+        <p>Tổng hợp công nợ học phí và xử lý miễn giảm, học bổng.</p>
 
         <div class="section-block">
-            <h3>Danh sach cong no sinh vien</h3>
+            <h3>Danh sách công nợ sinh viên</h3>
             <table class="portal-table">
                 <thead>
                     <tr>
                         <th>STT</th>
-                        <th>Ho ten</th>
-                        <th>Ngay sinh</th>
-                        <th>Lop chuyen nganh</th>
-                        <th>So tin chi dang ky</th>
-                        <th>Thanh tien</th>
-                        <th>Mien giam</th>
-                        <th>Hoc phi sau mien giam</th>
-                        <th>Ghi chu</th>
+                        <th>Họ tên</th>
+                        <th>Ngày sinh</th>
+                        <th>Lớp chuyên ngành</th>
+                        <th>Số tín chỉ đăng ký</th>
+                        <th>Thành tiền</th>
+                        <th>Miễn giảm</th>
+                        <th>Học phí sau miễn giảm</th>
+                        <th>Ghi chú</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Nguyen Van An</td>
-                        <td>15/01/2005</td>
-                        <td>CNPM-K58</td>
-                        <td>18</td>
-                        <td>12.000.000d</td>
-                        <td>0d</td>
-                        <td>12.000.000d</td>
-                        <td>Khong mien giam</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Tran Thi Bach</td>
-                        <td>20/03/2005</td>
-                        <td>CNPM-K58</td>
-                        <td>16</td>
-                        <td>10.500.000d</td>
-                        <td>50% (Ho ngheo)</td>
-                        <td>5.250.000d</td>
-                        <td>Tieu chuan: Ho ngheo/Vung sau vung xa</td>
-                    </tr>
+                <tbody id="congNoTableBody">
+                    
                 </tbody>
+                <div class="dashboard-cards">
+</div>
+
             </table>
         </div>
     </section>
 </div>
+@section Scripts {
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const maHocKy = "HK1-2425"; // ✅ đúng mã học kỳ
+
+    fetch(`/api/ke-toan/cong-no?maHocKy=${maHocKy}`)
+        .then(res => res.json())
+        .then(rows => {
+            renderTable(rows);
+            renderTongHop(rows);
+        });
+});
+
+function renderTongHop(rows) {
+    document.getElementById("tongSv").innerText = rows.length;
+
+    const tongPhaiThu = rows.reduce((s, x) => s + x.tongPhaiNop, 0);
+    const tongMienGiam = rows.reduce((s, x) => s + x.tienMienGiam, 0);
+    const tongDaThu = rows.reduce((s, x) => s + x.tongDaNop, 0);
+    const tongConNo = rows.reduce((s, x) => s + x.conNo, 0);
+
+    document.getElementById("tongPhaiThu").innerText = formatMoney(tongPhaiThu);
+    document.getElementById("tongMienGiam").innerText = formatMoney(tongMienGiam);
+    document.getElementById("tongDaThu").innerText = formatMoney(tongDaThu);
+    document.getElementById("tongConNo").innerText = formatMoney(tongConNo);
+}
+
+function renderTable(rows) {
+    const tbody = document.getElementById("congNoTableBody");
+    tbody.innerHTML = "";
+
+    rows.forEach((r, i) => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${r.hoTen}</td>
+                <td>${r.ngaySinh ? new Date(r.ngaySinh).toLocaleDateString("vi-VN") : ""}</td>
+                <td>${r.lop}</td>
+                <td>${r.soTinChi}</td>
+                <td>${formatMoney(r.tongPhaiNop)}</td>
+                <td>${formatMoney(r.tienMienGiam)}</td>
+                <td>${formatMoney(r.hocPhiSauMienGiam)}</td>
+                <td></td>
+            </tr>
+        `;
+    });
+}
+
+function formatMoney(val) {
+    return new Intl.NumberFormat("vi-VN").format(val) + " đ";
+}
+</script>
+}
+
+

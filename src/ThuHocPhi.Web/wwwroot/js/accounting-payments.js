@@ -35,18 +35,22 @@
       const row = document.createElement("tr");
       row.setAttribute("data-ma-sv", item.maSv);
       row.innerHTML = `
-        <td>${index + 1}</td>
-        <td>${item.hoTen}</td>
-        <td>${item.ngaySinh ? new Date(item.ngaySinh).toLocaleDateString("vi-VN") : ""}</td>
-        <td>${item.lop}</td>
-        <td>${item.soTinChi}</td>
-        <td data-field="total">${formatMoney(item.tongPhaiNop)}</td>
-        <td>${formatMoney(item.tienMienGiam)}</td>
-        <td data-field="after">${formatMoney(item.hocPhiSauMienGiam)}</td>
-        <td data-field="paid">${formatMoney(item.tongDaNop)}</td>
-        <td data-field="remain">${formatMoney(item.conNo)}</td>
-        <td><button class="btn secondary" type="button" data-view-detail="${item.maSv}">Xem chi tiet</button></td>
-      `;
+  <td>${index + 1}</td>
+  <td>${item.hoTen}</td>
+  <td>${item.ngaySinh ? new Date(item.ngaySinh).toLocaleDateString("vi-VN") : ""}</td>
+  <td>${item.lop}</td>
+  <td>${item.soTinChi}</td>
+  <td data-field="total">${formatMoney(item.thanhTien)}</td>
+  <td>${formatMoney(item.mienGiam)}</td>
+  <td data-field="after">${formatMoney(item.thanhTien - item.mienGiam)}</td>
+  <td data-field="paid">${formatMoney(item.daThanhToan)}</td>
+  <td data-field="remain">${formatMoney(item.conNo)}</td>
+  <td>
+    <button class="btn secondary" type="button" data-view-detail="${item.maSV}">
+      Xem chi tiet
+    </button>
+  </td>
+`;
       summaryBody.appendChild(row);
     });
   }
@@ -76,14 +80,18 @@
   }
 
   async function loadSummary() {
-    const data = await fetchJson(`/api/ke-toan/cong-no?maHocKy=${encodeURIComponent(maHocKy)}`);
-    renderSummary(Array.isArray(data) ? data : []);
-  }
+  const data = await fetchJson(
+    `/api/ke-toan/thanh-toan?maHocKy=${encodeURIComponent(maHocKy)}`
+  );
+  renderSummary(Array.isArray(data) ? data : []);
+}
+
 
   async function loadDetail(maSv, info) {
     const data = await fetchJson(
-      `/api/ke-toan/giao-dich?maSv=${encodeURIComponent(maSv)}&maHocKy=${encodeURIComponent(maHocKy)}`,
-    );
+  `/api/ke-toan/thanh-toan/${encodeURIComponent(maSv)}?maHocKy=${encodeURIComponent(maHocKy)}`
+);
+
     const rows = Array.isArray(data) ? data : [];
     const paidSum = rows.reduce((sum, item) => sum + Number(item.soTien || 0), 0);
     const remaining = Math.max(Number(info.hocPhiSauMienGiam || 0) - paidSum, 0);
@@ -104,7 +112,10 @@
       hoTen: row?.children[1]?.textContent?.trim() || "",
       lop: row?.children[3]?.textContent?.trim() || "",
       soTinChi: row?.children[4]?.textContent?.trim() || "",
-      hocPhiSauMienGiam: row?.querySelector('[data-field="after"]')?.textContent?.replace(/[^\d]/g, "") || "0",
+      hocPhiSauMienGiam: Number(
+  row?.querySelector('[data-field="after"]')?.textContent.replace(/[^\d]/g, "") || 0
+),
+
     };
     loadDetail(maSv, info);
   });
